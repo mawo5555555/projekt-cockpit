@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07090c">
+<title>Projekt-Cockpit</title>
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="cockpit.css"></head>
+<body>
+<div class="licht l1"></div><div class="licht l2"></div>
+<div id="app">
+  <header id="kopf">
+    <div class="marke"><b>COCKPIT</b><span class="version" id="ver">v0.4.0</span></div>
+    <h1 id="titel">Heute</h1>
+    <div class="rechts"><span class="status" id="status"><i></i><span id="stand">…</span></span></div>
+  </header>
+  <main id="seiten"><div class="innen" id="inhalt"></div></main>
+  <nav id="leiste"><span class="zeiger"></span></nav>
+</div>
+<div id="toast" hidden></div>
+<script src="cockpit.js"></script>
+</body></html>

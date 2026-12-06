@@ -1,0 +1,8 @@
+*
+!.gitignore
+!index.html
+!cockpit.css
+!cockpit.js
+!sw.js
+!manifest.webmanifest
+!icon.svg
