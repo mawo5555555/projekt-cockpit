@@ -1,6 +1,7 @@
 "use strict";
-const VERSION="0.4.0";
+const VERSION="0.5.0";
 const LOG=[
+ ["0.5.0","07.12.2026","Stufe 2: Projekte bearbeiten (Status, Priorität, nächster Schritt, wartet auf) – am Mac sofort in der STAND.md, vom iPhone über die Cloud, der Mac übernimmt beim nächsten Lauf (≤10 Min). Offline-Speicher repariert."],
  ["0.4.0","06.12.2026","iPhone/unterwegs: Cockpit läuft auch auf GitHub Pages, Daten kommen aus der Ideen-Zentrale-Cloud (Zugang per Token, wird von der Ideen-App übernommen)."],
  ["0.3.0","06.12.2026","Ideen: neue Idee erfassen (tippen oder diktieren), erledigen, löschen, Projekt wählen – direkt gegen die Ideen-Zentrale. Dauerhafter Cockpit-Server (launchd)."],
  ["0.2.0","06.12.2026","Neue Ansicht Mac: Speicher, CPU, Platte, größte Verbraucher, Aufräum-Hinweise (nur lesen, nichts wird gelöscht)."],
@@ -29,7 +30,8 @@ function kachel(p,i){const idx=D.projekte.indexOf(p);
  <div class="meta"><span>${e(p.status)}</span>${leer(p.version)?"":`<span class="pill">v${e(p.version.replace(/^v/i,""))}</span>`}<span>zuletzt ${e(p.zuletzt)}</span></div>
  <div class="schritt">${leer(p.naechster_schritt)?'<span style="color:var(--dim2)">kein nächster Schritt</span>':e(p.naechster_schritt)}</div>
  ${leer(p.wartet_auf)?"":`<div class="wart">⏳ ${e(p.wartet_auf)}</div>`}
- <div class="knoepfe"><button class="haupt" data-w="${idx}">Weiter</button><button data-k="${idx}">Stand-Pfad</button><button data-o="${idx}">Ordner</button></div></article>`}
+ ${p.offen?'<div class="offen-hinweis">☁︎ geändert am iPhone – Mac übernimmt gleich</div>':""}
+ <div class="knoepfe"><button class="haupt" data-w="${idx}">Weiter</button><button data-b="${idx}">Bearbeiten</button><button data-k="${idx}">Stand-Pfad</button><button data-o="${idx}">Ordner</button></div></article>`}
 const rang=p=>({"läuft":0,"wartet":1,"pausiert":2,"fertig":3}[p.status]??4)*10+(+p.prioritaet||3);
 const V={
 heute(){const aktiv=D.projekte.filter(p=>p.status!=="fertig");
@@ -72,9 +74,12 @@ function bau(){$("#leiste").insertAdjacentHTML("beforeend",ANS.map(a=>`<button d
   else if(d.id&&d.d)ideeAktion("DELETE",d.id);
   else if(t.id==="ns")ideeNeu();else if(t.id==="nm")diktat();
   else if(d.w!==undefined)weiter(+d.w);
+  else if(d.b!==undefined)bearbeiten(+d.b);
+  else if(d.seg){t.parentNode.querySelectorAll("button").forEach(b=>b.classList.toggle("an",b===t))}
+  else if(t.id==="bz")zu();else if(t.id==="bs")speichern();
   else if(d.k!==undefined){const p=D.projekte[+d.k];kopieren(`~/Downloads/claude/${p.ordner}/${p.datei}`,"Pfad kopiert")}
   else if(d.o!==undefined){const p=D.projekte[+d.o];kopieren(`~/Downloads/claude/${p.ordner}`,"Ordnerpfad kopiert")}});
- document.addEventListener("keydown",ev=>{const n=+ev.key-1;if(ANS[n]&&!ev.metaKey&&!ev.ctrlKey){ans=ANS[n][0];zeige()}});
+ document.addEventListener("keydown",ev=>{const n=+ev.key-1;if(!$("#blatt").hidden||/INPUT|TEXTAREA/.test(document.activeElement.tagName))return;if(ANS[n]&&!ev.metaKey&&!ev.ctrlKey){ans=ANS[n][0];zeige()}});
  addEventListener("resize",zeige)}
 const LOKAL=["127.0.0.1","localhost"].includes(location.hostname)&&!location.search.includes("cloud=1");
 const W="https://ideen-zentrale.mawo555.workers.dev";
@@ -86,6 +91,28 @@ function anmelden(){$("#inhalt").innerHTML=`<div class="glas neu" style="max-wid
 async function ideenNeuLaden(){try{const j=await (await api("/ideen")).json();D.ideen=j.ideen;D.projektliste=j.projekte;D.ideen_ok=true}catch(x){}}
 async function ideeAktion(m,id,b){try{const r=await api("/ideen/"+id,{method:m,body:b?JSON.stringify(b):undefined});if(!r.ok)throw 0;await ideenNeuLaden();toast(m==="DELETE"?"Gelöscht":"Gespeichert");zeige()}catch(x){toast("Speichern nicht möglich")}}
 async function ideeNeu(){const t=$("#nt").value.trim();if(!t)return;try{const r=await api("/ideen",{method:"POST",body:JSON.stringify({text:t,projekt:$("#np").value.trim()||undefined})});if(!r.ok)throw 0;await ideenNeuLaden();toast("Idee gespeichert");zeige()}catch(x){toast("Speichern nicht möglich")}}
+let bi=-1;
+function seg(name,werte,akt){return `<div class="seg" data-name="${name}">${werte.map(w=>`<button data-seg="${e(w[0])}" class="${w[0]===akt?"an":""}">${e(w[1])}</button>`).join("")}</div>`}
+function bearbeiten(i){bi=i;const p=D.projekte[i],b=$("#blatt");
+ const st=["läuft","wartet","pausiert","fertig"].map(s=>[s,s]);if(!st.some(s=>s[0]===p.status))st.push([p.status,p.status]);
+ b.innerHTML=`<div class="glas" role="dialog" aria-label="Projekt bearbeiten"><h3>${e(p.projekt)}</h3>
+ <label>Status</label>${seg("status",st,p.status)}
+ <label>Priorität</label>${seg("prioritaet",[["1","1 hoch"],["2","2 mittel"],["3","3 niedrig"]],p.prioritaet)}
+ <label>Nächster Schritt</label><input id="bn" maxlength="300" value="${e(leer(p.naechster_schritt)?"":p.naechster_schritt)}">
+ <label>Wartet auf (leer = nichts)</label><input id="bw" maxlength="300" value="${e(leer(p.wartet_auf)?"":p.wartet_auf)}">
+ <div class="nz"><button id="bz">Abbrechen</button><button class="haupt" id="bs">Speichern</button></div></div>`;
+ b.hidden=false;b.onclick=ev=>{if(ev.target===b)zu()}}
+function zu(){$("#blatt").hidden=true;bi=-1}
+async function speichern(){const p=D.projekte[bi];if(!p)return;const a={};
+ const wahl=n=>{const x=$(`#blatt .seg[data-name="${n}"] .an`);return x?x.dataset.seg:""};
+ const neu={status:wahl("status"),prioritaet:wahl("prioritaet"),naechster_schritt:$("#bn").value.trim()||"–",wartet_auf:$("#bw").value.trim()||"–"};
+ for(const k in neu)if(neu[k]&&String(neu[k])!==String(p[k]??"–"))a[k]=neu[k];
+ if(!Object.keys(a).length){zu();return}
+ try{const r=await api(LOKAL?"/stand":"/aktionen",{method:"POST",body:JSON.stringify({ordner:p.ordner,datei:p.datei,aenderungen:a})});
+  const j=await r.json();if(!r.ok)throw new Error(j.fehler||r.status);
+  Object.assign(p,a);if(!LOKAL)p.offen=true;zu();zeige();toast(LOKAL?"Gespeichert in "+p.datei:"Gespeichert – Mac übernimmt in ≤10 Min")}
+ catch(x){toast("Nicht gespeichert: "+x.message)}}
+document.addEventListener("keydown",ev=>{if(ev.key==="Escape"&&!$("#blatt").hidden)zu()});
 function diktat(){const R=window.SpeechRecognition||window.webkitSpeechRecognition;if(!R){toast("Diktat nicht unterstützt");return}const r=new R();r.lang="de-DE";r.onresult=ev=>{$("#nt").value+=(($("#nt").value?" ":"")+ev.results[0][0].transcript)};r.onerror=()=>toast("Diktat fehlgeschlagen");r.start();toast("Sprich jetzt …")}
 async function laden(){const s=$("#status");
  if(!LOKAL&&!token()){anmelden();return}
