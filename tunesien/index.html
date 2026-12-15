@@ -12,8 +12,8 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="leaflet.css?v=1.0.0">
-<link rel="stylesheet" href="app.css?v=1.0.0">
+<link rel="stylesheet" href="leaflet.css?v=1.1.0">
+<link rel="stylesheet" href="app.css?v=1.1.0">
 </head>
 <body>
 <div id="app">
@@ -27,6 +27,8 @@
   <section class="seite" id="s-faehre"><div class="innen" id="faehre"></div></section>
   <section class="seite" id="s-karte"><div id="karte"></div><div id="kfilter"></div>
    <div id="kknoepfe">
+    <button id="k-liste" aria-label="Liste"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13"/><circle cx="3.5" cy="6" r="1.2"/><circle cx="3.5" cy="12" r="1.2"/><circle cx="3.5" cy="18" r="1.2"/></svg></button>
+    <button id="k-mehr" aria-label="Speichern, Ebenen, Export"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 17v3h16v-3"/></svg></button>
     <button id="k-ich" aria-label="Mein Standort"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/><circle cx="12" cy="12" r="8"/></svg></button>
     <button id="k-netz" aria-label="Online-Karte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3z"/><path d="M9 3v15M15 6v15"/></svg></button>
     <button id="k-ganz" aria-label="Ganz Tunesien"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
@@ -35,6 +37,10 @@
   </section>
   <section class="seite" id="s-wissen"><div class="innen" id="wissen"></div></section>
  </main>
+</div>
+<div id="schleier"></div>
+<div id="sheet"></div>
+<div class="toast" id="toast"></div>
  <nav id="leiste">
   <button data-s="start" class="an"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>Start</button>
   <button data-s="plan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8l1.5 1.5L12 7M8 14l1.5 1.5L12 13M14 8.5h3M14 14.5h3"/></svg>Plan</button>
@@ -42,13 +48,9 @@
   <button data-s="karte"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Karte</button>
   <button data-s="wissen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5M8 7h7M8 11h5"/></svg>Wissen</button>
  </nav>
-</div>
-<div id="schleier"></div>
-<div id="sheet"></div>
-<div class="toast" id="toast"></div>
-<script src="leaflet.js?v=1.0.0"></script>
-<script src="inhalt.js?v=1.0.0"></script>
-<script src="daten.js?v=1.0.0"></script>
-<script src="app.js?v=1.0.0"></script>
+<script src="leaflet.js?v=1.1.0"></script>
+<script src="inhalt.js?v=1.1.0"></script>
+<script src="daten.js?v=1.1.0"></script>
+<script src="app.js?v=1.1.0"></script>
 </body>
 </html>
