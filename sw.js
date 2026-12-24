@@ -1,7 +1,7 @@
 /* Schutz-Worker (Passwortschutz, 16.12.2026): Seiten- und Code-Dateien liegen verschlüsselt (AES-256-GCM) unter enc/.
  * Der Schlüssel liegt nach der Anmeldung nur im Gerät (IndexedDB "mawo-gate", nicht auslesbar). Der Worker entschlüsselt
  * beim Abruf und liefert die Dateien unter ihren normalen Adressen; ohne Schlüssel gibt es nur die Passwortmaske. */
-var APP = "projekt-cockpit", BAU = "57636b375799-974bbe";
+var APP = "projekt-cockpit", BAU = "57636b375799-5db223";
 var ENC = ["cockpit.css","cockpit.js","index.html","tunesien/app.css","tunesien/app.js","tunesien/daten.js","tunesien/index.html","tunesien/inhalt.js","tunesien/leaflet.css","tunesien/leaflet.js"], HTML = ["index.html","tunesien/index.html"], OFFEN = ["icon.svg","manifest.webmanifest","tunesien/icon-180.png","tunesien/icon-192.png","tunesien/icon-512.png","tunesien/manifest.webmanifest"], ALT = ["projekt-cockpit-","cockpit-","tunesien-"];
 var PRE = APP + "-gate-", C_APP = PRE + "app-" + BAU, C_OFFEN = PRE + "offen-" + BAU, C_DATEN = PRE + "daten";
 var BASIS = new URL("./", self.location).href;
